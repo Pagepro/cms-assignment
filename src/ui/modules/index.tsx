@@ -6,6 +6,7 @@ import Hero from "./Hero";
 import HeroSplit from "./HeroSplit";
 import RichtextModule from "./RichtextModule";
 import SearchModule from "./SearchModule";
+import Feature from "./Feature";
 
 const MODULE_MAP = {
   "card-list": CardList,
@@ -14,6 +15,7 @@ const MODULE_MAP = {
   "hero.split": HeroSplit,
   "richtext-module": RichtextModule,
   "search-module": SearchModule,
+  feature: Feature,
 } as const;
 
 const Modules = ({

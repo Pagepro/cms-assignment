@@ -25,6 +25,7 @@ import hero from "./modules/hero";
 import heroSplit from "./modules/hero.split";
 import richtextModule from "./modules/richtext-module";
 import searchModule from "./modules/search-module";
+import feature from "./modules/feature";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // documents
@@ -53,4 +54,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   heroSplit,
   searchModule,
   richtextModule,
+  feature,
 ];

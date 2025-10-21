@@ -13,6 +13,92 @@
  */
 
 // Source: schema.json
+export type Feature = {
+  _type: "feature";
+  tags?: Array<string>;
+  title?: string;
+  description?: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          | "normal"
+          | "heading-1"
+          | "heading-2"
+          | "heading-3"
+          | "heading-4"
+          | "heading-5"
+          | "heading-6"
+          | "body-1"
+          | "body-2"
+          | "body-3"
+          | "body-4"
+          | "body-5";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<
+          | ({
+              _key: string;
+            } & Link)
+          | ({
+              _key: string;
+            } & SimplerColor)
+        >;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: {
+          _ref: string;
+          _type: "reference";
+          _weak?: boolean;
+          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+        };
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        loading?: "lazy" | "eager";
+        caption?: string;
+        source?: string;
+        _type: "image";
+        _key: string;
+      }
+    | ({
+        _key: string;
+      } & Code)
+    | ({
+        _key: string;
+      } & CustomHtml)
+  >;
+  features?: Array<{
+    icon?: Array<
+      {
+        _key: string;
+      } & Icon
+    >;
+    title?: string;
+    text?: string;
+    _type: "featureItem";
+    _key: string;
+  }>;
+  ctas?: Array<
+    {
+      _key: string;
+    } & Cta
+  >;
+  assets?: Array<
+    {
+      _key: string;
+    } & Img
+  >;
+  options?: ModuleOptions;
+};
+
 export type RichtextModule = {
   _type: "richtext-module";
   options?: ModuleOptions;
@@ -682,6 +768,9 @@ export type GlobalModule = {
     | ({
         _key: string;
       } & SearchModule)
+    | ({
+        _key: string;
+      } & Feature)
   >;
   after?: Array<
     | ({
@@ -702,6 +791,9 @@ export type GlobalModule = {
     | ({
         _key: string;
       } & SearchModule)
+    | ({
+        _key: string;
+      } & Feature)
   >;
 };
 
@@ -731,6 +823,9 @@ export type Page = {
     | ({
         _key: string;
       } & SearchModule)
+    | ({
+        _key: string;
+      } & Feature)
   >;
   metadata?: Metadata;
   language?: string;
@@ -1012,6 +1107,7 @@ export type SanityAssetSourceData = {
 };
 
 export type AllSanitySchemaTypes =
+  | Feature
   | RichtextModule
   | SearchModule
   | HeroSplit
